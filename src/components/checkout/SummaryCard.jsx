@@ -1,17 +1,15 @@
 import React from "react";
-import { useCartContext, useProductsContext } from "../../contexts";
+import { useCartContext } from "../../contexts";
 import PriceDetailsCard from "./PriceDetailsCard";
-import { notify } from "../../utils/utils";
 
-const SummaryCard = ({ setShowModal }) => {
-  const { addressList, currentAddress } = useProductsContext();
+const SummaryCard = () => {
   const { cart, totalPriceOfCartProducts, actualPriceOfCart } =
     useCartContext();
   const totalItems = cart.reduce((acc, { qty }) => acc + qty, 0);
 
   return (
     <section className="py-3 md:py-7 px-5 md:px-7 lg:px-12 rounded-md shadow-sm bg-white/[0.7] flex flex-col gap-5 w-full h-min">
-      <h1 className="text-2xl font-bold">Order Summary</h1>
+      <h2 className="text-2xl font-bold">Cart summary</h2>
 
       {cart.map((item) => (
         <div
@@ -24,7 +22,7 @@ const SummaryCard = ({ setShowModal }) => {
                 <img src={item.image} alt="" className="object-fit w-full" />
               </div>
               <div className="">
-                <h2>{item.name}</h2>
+                <h3>{item.name}</h3>
                 <span>{item.newPrice}₫</span>
                 <span className="text-sm text-gray-500 line-through px-2">
                   {item.price}₫
@@ -49,23 +47,6 @@ const SummaryCard = ({ setShowModal }) => {
         <p className="text-2xl">{totalPriceOfCartProducts}₫</p>
       </div>
 
-      <div className="w-full py-2   flex gap-4 items-center">
-        <button
-          onClick={() => {
-            if (
-              addressList.length === 0 ||
-              Object.keys(currentAddress).length === 0
-            ) {
-              notify("warn", "Please Select or Add an Address.");
-            } else {
-              setShowModal(true);
-            }
-          }}
-          className="btn-rounded-primary rounded-full flex items-center gap-2 md:text-sm lg:text-base"
-        >
-          Place Order
-        </button>
-      </div>
     </section>
   );
 };
