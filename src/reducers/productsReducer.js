@@ -1,4 +1,5 @@
-import { actionTypes, addressTypes, filterTypes } from "../utils/actionTypes";
+import { actionTypes, addressTypes, filterTypes } from "../utils/actionTypes.js";
+import { getCatalogMaxPrice } from "../utils/filterUtils.js";
 
 export const initialState = {
   allProducts: [],
@@ -15,14 +16,14 @@ export const initialState = {
   },
   addressList: [
     {
-      "id": "61bf1558-94c3-4494-a522-0aad46ed5334",
-      "fullname": "Cristiano Ronaldo",
-      "mobile": "+351 912 345 678",
-      "flat": "Villa CR7, Avenue of the Stars",
-      "area": "Funchal",
-      "city": "Madeira",
-      "pincode": "9000-000",
-      "country": "Portugal"
+      id: "demo-address",
+      fullname: "Demo Customer",
+      mobile: "0000000000",
+      flat: "Example building",
+      area: "Example neighborhood",
+      city: "Example City",
+      pincode: "00000",
+      country: "Example Country",
     },
   ],
 };
@@ -30,15 +31,16 @@ export const initialState = {
 export const productsReducer = (state, action) => {
   switch (action.type) {
     case actionTypes.INITIALIZE_PRODUCTS:
-      const maxValue = action.payload.reduce(
-        (acc, { price }) => (acc > price ? acc : price),
-        0
-      );
+      const maxValue = getCatalogMaxPrice(action.payload);
+      const previousLimit = state.filters.priceRange;
       return {
         ...state,
         allProducts: action.payload,
         maxRange: maxValue,
-        filters: { ...state.filters, priceRange: maxValue },
+        filters: {
+          ...state.filters,
+          priceRange: previousLimit === "" ? "" : Math.min(previousLimit, maxValue),
+        },
       };
 
     case actionTypes.UPDATE_PRODUCTS:
@@ -74,7 +76,7 @@ export const productsReducer = (state, action) => {
 
           gender: "all",
           categories: [],
-          priceRange: state.maxRange,
+          priceRange: "",
           rating: "",
           sortBy: "",
           searchText: "",

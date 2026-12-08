@@ -7,7 +7,7 @@ import loadingGif from "../assets/loading.gif";
 import { Filters, SingleProduct, SortBy } from "../components";
 
 import { useProductsContext } from "../contexts";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFilter } from "../hooks/filtersHook";
 import { useLocation } from "react-router";
 
@@ -16,7 +16,12 @@ const ProductListing = () => {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [showScrollArrow, setShowScrollArrow] = useState(false);
 
-  const { loading } = useProductsContext();
+  const { loading, clearFilters } = useProductsContext();
+  const filterTrigger = useRef(null);
+  const closeFilters = () => {
+    setIsFilterOpen(false);
+    filterTrigger.current?.focus();
+  };
   const productsList = useFilter();
   useEffect(() => {
     if (location?.state?.from === "category") {
@@ -67,14 +72,18 @@ const ProductListing = () => {
             <div className="flex items-center gap-2">
               <Filters
                 isFilterOpen={isFilterOpen}
-                setIsFilterOpen={setIsFilterOpen}
+                onClose={closeFilters}
               />
               <SortBy />
               <button
                 className={`flex py-1 px-2 rounded-md shadow-md items-center  gap-1 hover:bg-[--primary-text-color] hover:text-white hover:shadow-lg ${
                   isFilterOpen ? "bg-[--primary-text-color] text-white" : ""
                 }`}
-                onClick={() => setIsFilterOpen(!isFilterOpen)}
+                type="button"
+                ref={filterTrigger}
+                aria-controls={isFilterOpen ? "catalog-filters" : undefined}
+                aria-expanded={isFilterOpen}
+                onClick={() => setIsFilterOpen((open) => !open)}
               >
                 <BiFilter className="text-lg" />
                 <span className="text-sm">Filters</span>
@@ -85,18 +94,23 @@ const ProductListing = () => {
           {productsList.length > 0 ? (
             <main className="relative grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
               {productsList.map((glass) => (
-                <SingleProduct key={glass.id} product={glass} />
+                <SingleProduct key={glass._id} product={glass} />
               ))}
             </main>
           ) : (
-            <p className="font-sans text-4xl  font-bold uppercase  tracking-wide text-gray-300 text-center w-full py-32">
-              Nothing to Show!
-            </p>
+            <section className="w-full py-24 text-center">
+              <p role="status" className="mb-4 text-xl font-semibold">No glasses match these filters.</p>
+              <button type="button" className="rounded bg-gray-800 px-4 py-2 text-white" onClick={clearFilters}>
+                Clear filters
+              </button>
+            </section>
           )}
           <button
             className={` fixed bottom-10 bg-gray-800 right-2 p-2 rounded-full text-xl shadow-2xl transition-all delay-100 ease-in-out ${
               showScrollArrow ? "block" : "hidden"
             }`}
+            type="button"
+            aria-label="Back to top"
             onClick={scrollToTop}
           >
             <MdKeyboardArrowUp className=" text-white" />
