@@ -1,5 +1,7 @@
 # Eyesome Storefront
 
+<img src="public/thugGlasses.png" width="72" alt="Eyesome storefront icon">
+
 A React storefront demo for eyewear. It brings product discovery, wishlists, and cart-to-checkout flows into a single app, with MirageJS serving catalog and account data in the browser so most of the experience runs without a separate backend.
 
 ## Explore the app
