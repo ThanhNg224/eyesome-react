@@ -7,17 +7,19 @@ const InputRange = () => {
     applyFilters,
     filters: { priceRange },
   } = useProductsContext();
+  const visiblePrice = priceRange === "" ? maxRange : priceRange;
   return (
     <label>
+      <span className="block text-sm">Maximum price: {visiblePrice}</span>
       <input
         type="range"
         min="0"
         max={maxRange}
-        step="200"
+        step="any"
         name="priceRange"
-        value={priceRange}
+        value={visiblePrice}
         className="w-full accent-[--primary-text-color] cursor-pointer"
-        onChange={(e) => applyFilters(e.target.name, e.target.value)}
+        onChange={(e) => applyFilters("priceRange", Math.round(e.target.valueAsNumber))}
       />
       <div className="w-full flex justify-between p-0">
         <span>0</span>

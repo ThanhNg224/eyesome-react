@@ -31,10 +31,11 @@ const Navbar = () => {
     }
   };
   useEffect(() => {
-    window.addEventListener("scroll", changeNavbarColor);
+    changeNavbarColor();
+    window.addEventListener("scroll", changeNavbarColor, { passive: true });
 
     return () => {
-      window.removeEventListener("scroll", () => {});
+      window.removeEventListener("scroll", changeNavbarColor);
     };
   }, []);
 
@@ -44,7 +45,7 @@ const Navbar = () => {
         colorChange ? "shadow-sm  drop-shadow-sm" : ""
       } z-10 transition delay-75 ease-in-out`}
     >
-      <div className="flex justify-between w-full items-center">
+      <div className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-6">
         <section className="relative flex items-center">
           <Link to="/profile">
             <img
@@ -57,11 +58,11 @@ const Navbar = () => {
 
           <Logo />
         </section>
-        <div className="hidden  sm:block sm:w-1/3 relative">
+        <div className="relative col-span-2 row-start-2 sm:col-span-1 sm:col-start-2 sm:row-start-1">
           <Search />
         </div>
 
-        <section className="flex items-center">
+        <section className="col-start-2 row-start-1 flex items-center sm:col-start-3">
           <Link
             to="/products"
             className="mx-2 px-3 py-1 shadow-sm rounded-md text-white bg-yellow-700 text-sm hover:bg-yellow-800 transition"
@@ -103,9 +104,6 @@ const Navbar = () => {
         </section>
       </div>
 
-      <section className="mt-4 sm:hidden relative">
-        <Search />
-      </section>
     </nav>
   );
 };

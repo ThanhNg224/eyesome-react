@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { AiOutlineClose } from "react-icons/ai";
 import Checkbox from "./Checkbox";
 import InputRange from "./InputRange";
@@ -11,26 +12,36 @@ import {
 } from "../../utils/constants";
 
 const FilterHeading = ({ text }) => <h2 className="text-xl mb-4">{text}</h2>;
-const Filters = ({ isFilterOpen, setIsFilterOpen }) => {
+const Filters = ({ isFilterOpen, onClose }) => {
   const { clearFilters } = useProductsContext();
+  const closeButton = useRef(null);
+  useEffect(() => {
+    if (isFilterOpen) closeButton.current?.focus();
+  }, [isFilterOpen]);
+  if (!isFilterOpen) return null;
 
   return (
     <aside
-      className={`filtersContainer fixed  top-0 h-screen z-10 flex flex-col p-3 gap-3 overflow-auto
-    transition-all ease-in-out duration-300  ${
-      isFilterOpen ? "left-0 " : "-left-96"
-    }
-    `}
+      id="catalog-filters"
+      aria-labelledby="catalog-filters-title"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          onClose();
+        }
+      }}
+      className="filtersContainer fixed left-0 top-0 z-30 flex h-screen flex-col gap-3 overflow-auto p-3"
     >
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold">Filter Products</h1>
-        <AiOutlineClose
-          className="text-xl cursor-pointer"
-          onClick={() => setIsFilterOpen(!isFilterOpen)}
-        />
+        <h2 id="catalog-filters-title" className="text-3xl font-bold">Filter Products</h2>
+        <button type="button" ref={closeButton} aria-label="Close filters" onClick={onClose}
+          className="rounded p-2 text-xl focus-visible:outline focus-visible:outline-2">
+          <AiOutlineClose aria-hidden="true" />
+        </button>
       </div>
       <button
         className="py-0.5 px-2 w-16 text-center bg-black/[0.2]  text-sm font-semibold shadow-sm rounded-md hover:bg-gray-800 hover:text-white transition-colors "
+        type="button"
         onClick={clearFilters}
       >
         Clear
