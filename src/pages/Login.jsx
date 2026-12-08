@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import bannerHero from "../assets/bannerHero.jpg";
 import { Logo } from "../components";
 import { useAuthContext } from "../contexts";
+import { demoGuest } from "../demoGuest";
 
 const Login = () => {
   const { loginHandler, token, loggingIn } = useAuthContext();
@@ -89,13 +90,9 @@ const Login = () => {
                 </button>
                 <button
                   className="btn-secondary w-2/3 text-sm md:text-base text-center"
-                  onClick={() => {
-                    setLoginCredentials({
-                      ...loginCredentials,
-                      email: "siuu2204@gmail.com",
-                      password: "siuu2204",
-                    });
-                  }}
+                  type="button"
+                  disabled={loggingIn}
+                  onClick={() => loginHandler(demoGuest)}
                 >
                   Login as a Guest
                 </button>
