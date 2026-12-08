@@ -1,4 +1,6 @@
-import Mockman from "mockman-js";
+import { lazy, Suspense } from "react";
+
+const Mockman = lazy(() => import("mockman-js"));
 
 import { Login, ProductDetails, ProductListing, Signup } from "../pages";
 
@@ -26,7 +28,11 @@ const contentRoutes = [
 
   {
     path: "/mockman",
-    element: <Mockman />,
+    element: (
+      <Suspense fallback={<p role="status">Loading API playground…</p>}>
+        <Mockman />
+      </Suspense>
+    ),
   },
 ];
 export { authRoutes, contentRoutes };

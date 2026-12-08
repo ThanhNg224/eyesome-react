@@ -1,7 +1,10 @@
 import { v4 as uuid } from "uuid";
 import { Response } from "miragejs";
 import { formatDate } from "../utils/authUtils";
-const sign = require("jwt-encode");
+import sign from "jwt-encode";
+
+// Mirage is browser-only. This public fixture value is not an authentication secret.
+const DEMO_TOKEN_VALUE = "eyesome-mirage-public-fixture";
 /**
  * All the routes related to Auth are present here.
  * These are Publicly accessible routes.
@@ -39,7 +42,7 @@ export const signupHandler = function (schema, request) {
       wishlist: [],
     };
     const createdUser = schema.users.create(newUser);
-    const encodedToken = sign({ _id, email }, process.env.REACT_APP_JWT_SECRET);
+    const encodedToken = sign({ _id, email }, DEMO_TOKEN_VALUE);
     return new Response(201, {}, { createdUser, encodedToken });
   } catch (error) {
     return new Response(
